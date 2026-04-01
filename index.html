@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Columbia Tower Club — Share Your Story</title>
+  <meta name="description" content="The Columbia Tower Club gave Seattle's business community a home on the 75th floor for over 40 years. Before April 30, we're capturing the moments, the memories, and the people that made it matter." />
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ctctribute.com/" />
+  <meta property="og:title" content="Before the doors close, we want to hear your story." />
+  <meta property="og:description" content="The Columbia Tower Club is closing April 30. We're producing a short film to honor what it meant to its members. 5 minutes. No script. Just you and your memories." />
+  <meta property="og:image" content="https://ctctribute.com/og-image.jpg" />
+  <meta property="og:site_name" content="Columbia Tower Club Tribute Film" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Before the doors close, we want to hear your story." />
+  <meta name="twitter:description" content="The Columbia Tower Club is closing April 30. Share your story for the tribute film." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #1B2838;
+      --charcoal:  #141820;
+      --gold:      #D4C5A0;
+      --gold-light:#EAD9B4;
+      --cream:     #F5F2ED;
+      --muted:     #9A9590;
+      --border:    rgba(212,197,160,0.18);
+      --form-bg:   rgba(255,255,255,0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--charcoal);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── Grain Overlay ─────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.028;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ─── Typography ────────────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .gold { color: var(--gold); }
+    .muted { color: var(--muted); }
+
+    /* ─── Layout Helpers ────────────────────────────────────────── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .container--wide {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    section { position: relative; }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 28px 100px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,197,160,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 80% 100%, rgba(27,40,56,0.9) 0%, transparent 60%),
+        linear-gradient(180deg, #0D1117 0%, #141820 40%, #1B2838 100%);
+      overflow: hidden;
+    }
+
+    /* Simulated city-light bokeh */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle 3px at 12% 30%, rgba(212,197,160,0.5) 0%, transparent 100%),
+        radial-gradient(circle 2px at 25% 55%, rgba(212,197,160,0.3) 0%, transparent 100%),
+        radial-gradient(circle 4px at 38% 22%, rgba(212,197,160,0.4) 0%, transparent 100%),
+        radial-gradient(circle 2px at 52% 68%, rgba(212,197,160,0.25) 0%, transparent 100%),
+        radial-gradient(circle 3px at 65% 35%, rgba(212,197,160,0.45) 0%, transparent 100%),
+        radial-gradient(circle 2px at 78% 50%, rgba(212,197,160,0.3) 0%, transparent 100%),
+        radial-gradient(circle 5px at 88% 20%, rgba(212,197,160,0.35) 0%, transparent 100%),
+        radial-gradient(circle 2px at 18% 72%, rgba(180,160,120,0.3) 0%, transparent 100%),
+        radial-gradient(circle 3px at 44% 82%, rgba(180,160,120,0.25) 0%, transparent 100%),
+        radial-gradient(circle 2px at 70% 75%, rgba(212,197,160,0.2) 0%, transparent 100%),
+        radial-gradient(circle 6px at 5% 45%, rgba(212,197,160,0.15) 0%, transparent 100%),
+        radial-gradient(circle 2px at 92% 60%, rgba(212,197,160,0.3) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Horizon glow */
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 260px;
+      background: linear-gradient(to top, rgba(212,197,160,0.04) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      padding: 6px 18px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .hero__headline {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 500;
+      color: var(--cream);
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .hero__headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero__sub {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 52px;
+      line-height: 1.85;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 17px 46px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 32px rgba(212,197,160,0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(212,197,160,0.28);
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─── DIVIDER ───────────────────────────────────────────────── */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+
+    /* ─── SECTION: WHAT IS THIS ─────────────────────────────────── */
+    #what {
+      padding: 120px 0;
+      background: linear-gradient(180deg, #141820 0%, #1B2838 100%);
+    }
+
+    #what .container {
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    #what h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 52px;
+    }
+
+    .what__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .what__card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      padding: 44px 36px;
+      text-align: left;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .what__card:hover {
+      background: rgba(212,197,160,0.04);
+    }
+
+    .what__card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .what__card:hover::before { opacity: 1; }
+
+    .what__card-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-style: italic;
+      color: rgba(212,197,160,0.15);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .what__card p {
+      font-size: 1.02rem;
+      color: var(--cream);
+      line-height: 1.8;
+    }
+
+    /* ─── SECTION: HOW IT WORKS ─────────────────────────────────── */
+    #how {
+      padding: 120px 0;
+      background: #141820;
+      overflow: hidden;
+    }
+
+    #how .container { text-align: center; }
+
+    #how h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 72px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), var(--border), transparent);
+    }
+
+    .step {
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .step__num {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      background: var(--charcoal);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .step__desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── SECTION: FORM ─────────────────────────────────────────── */
+    #signup {
+      padding: 120px 0 140px;
+      background:
+        radial-gradient(ellipse 100% 60% at 50% 0%, rgba(212,197,160,0.05) 0%, transparent 70%),
+        linear-gradient(180deg, #1B2838 0%, #141820 100%);
+    }
+
+    #signup .container { text-align: center; }
+
+    #signup h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    #signup .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 60px;
+    }
+
+    .form-wrap {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      padding: 60px 52px;
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 28px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group--full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      background: var(--form-bg);
+      border: 1px solid rgba(212,197,160,0.15);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      padding: 13px 16px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(154,149,144,0.5);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(212,197,160,0.5);
+      background: rgba(212,197,160,0.04);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4C5A0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    select option {
+      background: #1B2838;
+      color: var(--cream);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .form-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 1px solid rgba(212,197,160,0.4);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 2px;
+      accent-color: var(--gold);
+    }
+
+    .form-check label {
+      font-size: 0.88rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1.6;
+    }
+
+    .form-submit {
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    .btn-submit {
+      display: inline-block;
+      padding: 18px 52px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 32px rgba(212,197,160,0.2);
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(212,197,160,0.3);
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .form-success.visible { display: block; }
+
+    .form-success__icon {
+      font-size: 2.8rem;
+      margin-bottom: 24px;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .form-success h3 {
+      font-size: 1.8rem;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .form-success p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* ─── SECTION: WHO'S BEHIND THIS ───────────────────────────── */
+    #behind {
+      padding: 100px 0;
+      background: #0D1117;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    #behind h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    #behind .behind__sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 52px;
+    }
+
+    .behind__logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .behind__logo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .behind__logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+
+    .behind__logo-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .behind__separator {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+    }
+
+    .behind__contact {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .behind__contact a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212,197,160,0.3);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .behind__contact a:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: #0D1117;
+      border-top: 1px solid var(--border);
+      padding: 52px 28px;
+      text-align: center;
+    }
+
+    .footer__quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 32px;
+      letter-spacing: 0.01em;
+    }
+
+    .footer__socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .footer__socials a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer__socials a:hover { color: var(--gold); }
+
+    .footer__copy {
+      font-size: 0.72rem;
+      color: rgba(154,149,144,0.4);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── QUOTE INTERLUDE ───────────────────────────────────────── */
+    .interlude {
+      padding: 100px 28px;
+      text-align: center;
+      background: linear-gradient(180deg, #141820 0%, #1B2838 50%, #141820 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interlude::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 18rem;
+      color: rgba(212,197,160,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .interlude blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-style: italic;
+      color: var(--cream);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+
+    .interlude blockquote span {
+      color: var(--gold);
+    }
+
+    /* ─── FADE-IN ANIMATIONS ────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .form-wrap { padding: 40px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group--full { grid-column: 1; }
+      .steps::before { display: none; }
+      .behind__separator { display: none; }
+      .behind__logos { flex-direction: column; gap: 28px; }
+    }
+
+    @media (max-width: 480px) {
+      #hero { padding: 100px 20px 80px; }
+      .hero__eyebrow { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="hero__eyebrow">Columbia Tower Club · 1985 – 2026</div>
+      <h1 class="hero__headline">
+        Before the doors close,<br>
+        <em>we want to hear your story.</em>
+      </h1>
+      <p class="hero__sub">
+        The Columbia Tower Club gave Seattle's business community a home on the 75th floor for over 40 years. Before April 30, we're capturing the moments, the memories, and the people that made it matter.
+      </p>
+      <a href="#signup" class="btn-primary">Share Your Story</a>
+    </div>
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ─── INTERLUDE QUOTE ──────────────────────────────────────── -->
+  <div class="interlude">
+    <blockquote class="fade-up">
+      "We're not saying goodbye.<br>
+      <span>We're saying thank you.</span>"
+    </blockquote>
+  </div>
+
+  <!-- ─── WHAT IS THIS ─────────────────────────────────────────── -->
+  <section id="what">
+    <div class="container">
+      <span class="section-label fade-up">The Film</span>
+      <h2 class="fade-up">A short film. A lasting memory.</h2>
+      <div class="divider fade-up"></div>
+
+      <div class="what__cards" style="margin-top:60px;">
+        <div class="what__card fade-up">
+          <div class="what__card-number">01</div>
+          <p>We're producing a short film to honor what the Columbia Tower Club meant to its members. Your story. Your relationships. Your moments on the 75th floor.</p>
+        </div>
+        <div class="what__card fade-up">
+          <div class="what__card-number">02</div>
+          <p>It takes 5 minutes. No script. No preparation. Just you and your memories. We'll handle everything else.</p>
+        </div>
+        <div class="what__card fade-up">
+          <div class="what__card-number">03</div>
+          <p>This is our gift to you and to the community that made CTC home. The finished film will be shared with every member who participates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─────────────────────────────────────────── -->
+  <section id="how">
+    <div class="container">
+      <span class="section-label fade-up">The Process</span>
+      <h2 class="fade-up">Four steps. Five minutes.<br>A story that lasts forever.</h2>
+
+      <div class="steps">
+        <div class="step fade-up">
+          <div class="step__num">1</div>
+          <div class="step__title">Sign Up</div>
+          <p class="step__desc">Fill out the form below. Takes about 30 seconds.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step__num">2</div>
+          <div class="step__title">Pick Your Time</div>
+          <p class="step__desc">Choose a recording date in April that works for you.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step__num">3</div>
+          <div class="step__title">Share Your Story</div>
+          <p class="step__desc">Show up, be yourself, and tell us what the 75th floor meant to you.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step__num">4</div>
+          <div class="step__title">Receive the Film</div>
+          <p class="step__desc">We'll send you the finished film when it's ready. A keepsake, forever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SIGNUP FORM ──────────────────────────────────────────── -->
+  <section id="signup">
+    <div class="container">
+      <span class="section-label fade-up">Reserve Your Spot</span>
+      <h2 class="fade-up">Your story belongs in this film.</h2>
+      <p class="section-sub fade-up">Spots are limited. April 30 is closer than it feels.</p>
+
+      <div class="form-wrap fade-up">
+
+        <!-- Success message (hidden by default) -->
+        <div class="form-success" id="formSuccess">
+          <div class="form-success__icon">✓</div>
+          <h3>You're in.</h3>
+          <p>We'll be in touch shortly to confirm your recording time.<br>Thank you for being part of this.</p>
+        </div>
+
+        <!-- The form -->
+        <form id="signupForm" action="https://YOUR_WEBHOOK_URL_HERE" method="POST">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Jane" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Smith" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="(206) 555-0100" required />
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="business">Business Name *</label>
+              <input type="text" id="business" name="business" placeholder="Your company or organization" required />
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="role">What do you do?</label>
+              <input type="text" id="role" name="role" placeholder="e.g. Founder, Attorney, Investor…" />
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="membership">How long have you been a CTC member? *</label>
+              <select id="membership" name="membership" required>
+                <option value="" disabled selected>Select your tenure</option>
+                <option value="less-than-1">Less than 1 year</option>
+                <option value="1-3">1–3 years</option>
+                <option value="3-5">3–5 years</option>
+                <option value="5-10">5–10 years</option>
+                <option value="10+">10+ years</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="miss">In one sentence, what will you miss most?</label>
+              <textarea id="miss" name="miss" placeholder="The view, the people, the quiet corner table by the window…"></textarea>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="date">Preferred Recording Date *</label>
+              <select id="date" name="date" required>
+                <option value="" disabled selected>Choose a date in April</option>
+                <option value="april-2">Wednesday, April 2</option>
+                <option value="april-4">Friday, April 4</option>
+                <option value="april-7">Monday, April 7</option>
+                <option value="april-9">Wednesday, April 9</option>
+                <option value="april-11">Friday, April 11</option>
+                <option value="april-14">Monday, April 14</option>
+                <option value="april-16">Wednesday, April 16</option>
+                <option value="april-18">Friday, April 18</option>
+                <option value="april-22">Tuesday, April 22</option>
+                <option value="april-24">Thursday, April 24</option>
+                <option value="april-25">Friday, April 25</option>
+                <option value="april-28">Monday, April 28</option>
+                <option value="april-29">Tuesday, April 29</option>
+                <option value="contact">Contact me to schedule</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="source">How did you hear about this?</label>
+              <select id="source" name="source">
+                <option value="" disabled selected>Select one</option>
+                <option value="email-ctc">Email from CTC</option>
+                <option value="friend">Text from a friend</option>
+                <option value="social">Social media</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <div class="form-check">
+                <input type="checkbox" id="stayConnected" name="stayConnected" value="yes" checked />
+                <label for="stayConnected">Yes, I'd like to stay connected with the CTC community after April 30.</label>
+              </div>
+            </div>
+
+          </div><!-- /form-grid -->
+
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">I'm In — Save My Spot</button>
+            <p class="form-note">No spam. Ever. Just the film when it's ready.</p>
+          </div>
+
+        </form>
+      </div><!-- /form-wrap -->
+    </div>
+  </section>
+
+  <!-- ─── WHO'S BEHIND THIS ────────────────────────────────────── -->
+  <section id="behind">
+    <div class="container">
+      <span class="section-label fade-up">The Team</span>
+      <h2 class="fade-up">Produced with care.</h2>
+      <p class="behind__sub fade-up">
+        This film is a labor of love — produced by people who believe stories like these deserve to be preserved.
+      </p>
+
+      <div class="behind__logos fade-up">
+        <div class="behind__logo-item">
+          <div class="behind__logo-name">Vantage Studios</div>
+          <div class="behind__logo-role">Production</div>
+        </div>
+        <div class="behind__separator"></div>
+        <div class="behind__logo-item">
+          <div class="behind__logo-name">The Savvy Digital Co.</div>
+          <div class="behind__logo-role">Digital Partner</div>
+        </div>
+      </div>
+
+      <p class="behind__contact fade-up">
+        Questions? Reach out to <a href="mailto:rachael@thesavvydigitalco.com">rachael@thesavvydigitalco.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────── -->
+  <footer>
+    <p class="footer__quote">"The 75th Floor. The view was always about the people."</p>
+    <div class="footer__socials">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Facebook</a>
+    </div>
+    <p class="footer__copy">© 2026 Columbia Tower Club Tribute Film. All rights reserved.</p>
+  </footer>
+
+  <!-- ─── SCRIPTS ──────────────────────────────────────────────── -->
+  <script>
+    // ── Intersection Observer for fade-up animations ──
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger siblings
+          const siblings = entry.target.parentElement.querySelectorAll('.fade-up');
+          let delay = 0;
+          siblings.forEach((sib, idx) => {
+            if (sib === entry.target) delay = idx * 80;
+          });
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── Form submission ──
+    const form = document.getElementById('signupForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      const data = new FormData(form);
+      const payload = {};
+      data.forEach((v, k) => { payload[k] = v; });
+      // Ensure checkbox false value is captured
+      if (!payload.stayConnected) payload.stayConnected = 'no';
+
+      try {
+        await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          mode: 'no-cors'
+        });
+      } catch (_) {
+        // no-cors swallows errors; treat as success
+      }
+
+      form.style.display = 'none';
+      success.classList.add('visible');
+
+      // Smooth scroll to success message
+      document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
