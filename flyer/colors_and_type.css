@@ -1,0 +1,327 @@
+/* ============================================================
+   reSpace — Colors & Type
+   Source: respace.co (live site CSS) + brand.respace.co (inferred)
+   Voice: Confident. Irreverent. Warm.
+   ============================================================ */
+
+/* ── FONTS ──────────────────────────────────────────────
+   Clash Display (HEADLINES — Bold/ExtraBold only per brand spec) +
+   DM Sans (body) + DM Mono (labels).
+
+   All 6 static weights are loaded from /fonts/. Per brand spec
+   only 500/600/700 should be used in production work; the lighter
+   weights (200/300/400) are loaded for legacy/throwaway artifacts
+   but should NOT be used for new branded work.
+─────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay-Medium.woff2') format('woff2'),
+       url('fonts/ClashDisplay-Medium.woff') format('woff'),
+       url('fonts/ClashDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay-Semibold.woff2') format('woff2'),
+       url('fonts/ClashDisplay-Semibold.woff') format('woff'),
+       url('fonts/ClashDisplay-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay-Bold.woff2') format('woff2'),
+       url('fonts/ClashDisplay-Bold.woff') format('woff'),
+       url('fonts/ClashDisplay-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Legacy lighter weights — kept so old artifacts don't break, but
+   NOT brand-approved. Do not use 200/300/400 for new work. */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay-Extralight.woff2') format('woff2'),
+       url('fonts/ClashDisplay-Extralight.woff') format('woff'),
+       url('fonts/ClashDisplay-Extralight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay-Light.woff2') format('woff2'),
+       url('fonts/ClashDisplay-Light.woff') format('woff'),
+       url('fonts/ClashDisplay-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  /* ── CORE PALETTE ────────────────────────────────────── */
+  --rs-navy:        #1A1A2E;   /* Ink. Primary text + dark sections. */
+  --rs-navy-deep:   #0F0F1E;   /* Pressed/hovered navy. */
+  --rs-coral:       #E8604C;   /* Brand accent. Buttons, links, emphasis. */
+  --rs-coral-deep:  #D4503F;   /* Pressed/hovered coral. */
+  --rs-sand:        #F5F0E8;   /* Warm cream background. */
+  --rs-sand-deep:   #E0D8CC;   /* Subtle sand step. Image placeholders. */
+  --rs-sand-mute:   #CCC4B8;   /* Muted neutral. */
+  --rs-white:       #FFFFFF;
+
+  /* ── TEXT ON LIGHT BACKGROUND ────────────────────────── */
+  --rs-text:        #1A1A2E;   /* Headlines, strong copy. */
+  --rs-text-body:   #444444;   /* Body paragraphs. */
+  --rs-text-mute:   #888888;   /* Secondary / metadata. */
+
+  /* ── TEXT ON DARK BACKGROUND ─────────────────────────── */
+  --rs-on-navy:           rgba(255,255,255,1);
+  --rs-on-navy-strong:    rgba(255,255,255,0.92);
+  --rs-on-navy-body:      rgba(255,255,255,0.80);
+  --rs-on-navy-mute:      rgba(255,255,255,0.60);
+  --rs-on-navy-soft:      rgba(255,255,255,0.45);
+  --rs-on-navy-faint:     rgba(255,255,255,0.25);
+  --rs-on-navy-hairline:  rgba(255,255,255,0.08);
+
+  /* ── SEMANTIC ────────────────────────────────────────── */
+  --rs-accent:      var(--rs-coral);
+  --rs-bg:          var(--rs-white);
+  --rs-bg-warm:     var(--rs-sand);
+  --rs-bg-dark:     var(--rs-navy);
+  --rs-border:      rgba(26,26,46,0.08);
+  --rs-border-dark: rgba(255,255,255,0.08);
+
+  /* ── STATUS PILLS ───────────────────────────────────── */
+  --rs-status-available-bg: rgba(232,96,76,0.10);
+  --rs-status-available-fg: var(--rs-coral);
+  --rs-status-coming-bg:    rgba(26,26,46,0.08);
+  --rs-status-coming-fg:    var(--rs-navy);
+
+  /* ── TYPE FAMILIES ──────────────────────────────────── */
+  --rs-font-display: 'Clash Display', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --rs-font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --rs-font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ── DISPLAY WEIGHTS (Clash Display per brand spec) ─────
+     Hero/Display: ExtraBold 700 · Section headers: Bold 700 ·
+     Smaller display: SemiBold 600 · Sub-display: Medium 500 */
+  --rs-w-hero:    700;  /* ExtraBold — hero + display banners */
+  --rs-w-h:       700;  /* Bold — H1/H2 + big numbers */
+  --rs-w-h-bold:  600;  /* SemiBold — H3/H4 + wordmark + coral em */
+  --rs-w-h-light: 500;  /* Medium — light sub-display (rare) */
+
+  /* ── TYPE SCALE (per brand spec: hero 72-96 / h2 40-56 / body 16-18) */
+  --rs-fs-hero:     clamp(72px, 7vw, 96px);   /* Hero / Display ExtraBold */
+  --rs-fs-display:  clamp(56px, 6vw, 88px);   /* CTA banners */
+  --rs-fs-h1:       clamp(40px, 4.5vw, 56px);
+  --rs-fs-h2:       clamp(40px, 4vw, 56px);   /* Section headers */
+  --rs-fs-h3:       32px;
+  --rs-fs-h4:       22px;
+  --rs-fs-lead:     18px;
+  --rs-fs-body:     17px;
+  --rs-fs-body-sm:  15px;
+  --rs-fs-label:    14px;
+  --rs-fs-meta:     13px;
+  --rs-fs-mono:     11px;     /* DM Mono labels */
+  --rs-fs-mono-sm:  10px;
+
+  /* ── LINE HEIGHT (per brand spec) ─────────────────── */
+  --rs-lh-tight:    0.95;     /* Hero/Display */
+  --rs-lh-snug:     1.0;      /* Section headers */
+  --rs-lh-body:     1.6;      /* Body */
+  --rs-lh-prose:    1.75;     /* Long paragraphs */
+
+  /* ── LETTER SPACING (per brand spec) ─────────────────
+     Clash Display ExtraBold/Bold is naturally chunky — needs
+     slight negative tracking at display sizes. */
+  --rs-tracking-tight:  -0.02em;  /* Hero / display */
+  --rs-tracking-snug:   -0.01em;  /* Section headers */
+  --rs-tracking-flat:    0;        /* Body */
+  --rs-tracking-mono:    0.10em;   /* DM Mono labels */
+  --rs-tracking-mono-wide: 0.15em;
+
+  /* ── RADII ─────────────────────────────────────────── */
+  --rs-radius-xs: 2px;   /* Buttons, pills, inputs */
+  --rs-radius-sm: 4px;   /* Cards */
+  --rs-radius-md: 8px;
+  --rs-radius-pill: 999px;
+
+  /* ── ELEVATION ────────────────────────────────────── */
+  --rs-shadow-card-hover: 0 16px 48px rgba(26,26,46,0.12);
+  --rs-shadow-cta-coral:  0 4px 20px rgba(232,96,76,0.35);
+  --rs-shadow-cta-navy:   0 4px 20px rgba(26,26,46,0.35);
+
+  /* ── SPACING ──────────────────────────────────────── */
+  --rs-space-1:  4px;
+  --rs-space-2:  8px;
+  --rs-space-3:  12px;
+  --rs-space-4:  16px;
+  --rs-space-5:  20px;
+  --rs-space-6:  24px;
+  --rs-space-8:  32px;
+  --rs-space-10: 40px;
+  --rs-space-12: 48px;
+  --rs-space-16: 64px;
+  --rs-space-20: 80px;
+  --rs-space-24: 100px;
+  --rs-space-30: 120px;
+
+  /* ── LAYOUT ──────────────────────────────────────── */
+  --rs-container: 1200px;
+  --rs-gutter:    32px;
+  --rs-gutter-sm: 20px;
+
+  /* ── MOTION ──────────────────────────────────────── */
+  --rs-ease:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rs-ease-out:    ease;
+  --rs-dur-fast:    0.15s;
+  --rs-dur-mid:     0.25s;
+  --rs-dur-slow:    0.35s;
+  --rs-dur-scenic:  0.5s;
+}
+
+/* ── SEMANTIC TYPOGRAPHY ─────────────────────────────────── */
+/* NOTE: typography utility renamed from .rs-hero to .rs-hero-text to avoid
+   colliding with the .rs-hero SECTION class in marketing-site/styles.css.
+   Apply .rs-hero-text to the headline element itself, not the section. */
+.rs-hero-text {
+  font-family: var(--rs-font-display);
+  font-weight: var(--rs-w-hero);
+  font-size: var(--rs-fs-hero);
+  line-height: var(--rs-lh-tight);
+  letter-spacing: var(--rs-tracking-tight);
+  color: var(--rs-white);
+}
+
+.rs-display {
+  font-family: var(--rs-font-display);
+  font-weight: var(--rs-w-hero);
+  font-size: var(--rs-fs-display);
+  line-height: var(--rs-lh-tight);
+  letter-spacing: var(--rs-tracking-tight);
+}
+
+.rs-h1, h1.rs {
+  font-family: var(--rs-font-display);
+  font-weight: var(--rs-w-h);
+  font-size: var(--rs-fs-h1);
+  line-height: var(--rs-lh-snug);
+  letter-spacing: var(--rs-tracking-tight);
+  color: var(--rs-text);
+}
+
+.rs-h2, h2.rs {
+  font-family: var(--rs-font-display);
+  font-weight: var(--rs-w-h);
+  font-size: var(--rs-fs-h2);
+  line-height: var(--rs-lh-snug);
+  letter-spacing: var(--rs-tracking-tight);
+  color: var(--rs-text);
+}
+
+.rs-h3, h3.rs {
+  font-family: var(--rs-font-display);
+  font-weight: var(--rs-w-h-bold);
+  font-size: var(--rs-fs-h3);
+  line-height: 1.15;
+  letter-spacing: var(--rs-tracking-snug);
+  color: var(--rs-text);
+}
+
+.rs-h4, h4.rs {
+  font-family: var(--rs-font-display);
+  font-weight: var(--rs-w-h-bold);
+  font-size: var(--rs-fs-h4);
+  letter-spacing: var(--rs-tracking-snug);
+  color: var(--rs-text);
+}
+
+/* Emphasis inside headlines = coral (not italic) */
+.rs-h1 em, .rs-h2 em, .rs-h3 em,
+h1.rs em, h2.rs em, h3.rs em,
+.rs-hero-text em, .rs-display em {
+  font-style: normal;
+  color: var(--rs-coral);
+  font-weight: var(--rs-w-h-bold);
+}
+
+.rs-lead {
+  font-family: var(--rs-font-sans);
+  font-size: var(--rs-fs-lead);
+  line-height: var(--rs-lh-body);
+  color: var(--rs-text-body);
+}
+
+.rs-body, p.rs {
+  font-family: var(--rs-font-sans);
+  font-size: var(--rs-fs-body);
+  line-height: var(--rs-lh-prose);
+  color: var(--rs-text-body);
+}
+
+.rs-body-sm {
+  font-family: var(--rs-font-sans);
+  font-size: var(--rs-fs-body-sm);
+  line-height: 1.6;
+  color: var(--rs-text-body);
+}
+
+.rs-mute {
+  color: var(--rs-text-mute);
+}
+
+/* ── LABEL — the DM Mono signature ────────────────────────
+   Used everywhere to mark sections, statuses, captions.
+   Always uppercase, tracked open, often coral.
+─────────────────────────────────────────────────────────── */
+.rs-label {
+  font-family: var(--rs-font-mono);
+  font-weight: 400;
+  font-size: var(--rs-fs-mono);
+  letter-spacing: var(--rs-tracking-mono);
+  text-transform: uppercase;
+  color: var(--rs-coral);
+}
+
+.rs-label-mute {
+  color: var(--rs-text-mute);
+}
+
+.rs-label-light {
+  color: var(--rs-on-navy-strong);
+}
+
+/* Coral rule — recurring divider under labels/H2 */
+.rs-rule {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--rs-coral);
+  border: 0;
+  margin: 28px 0;
+}
+
+/* ── WORDMARK ─────────────────────────────────────────── */
+.rs-wordmark {
+  font-family: var(--rs-font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: var(--rs-tracking-snug);
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+}
+.rs-wordmark .re { color: var(--rs-coral); }
+.rs-wordmark .space-word { color: var(--rs-navy); }
+.rs-wordmark--light .space-word { color: var(--rs-white); }
